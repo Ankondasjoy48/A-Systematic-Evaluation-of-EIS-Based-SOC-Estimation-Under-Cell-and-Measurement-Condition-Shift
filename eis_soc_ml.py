@@ -7,22 +7,7 @@ Dataset : Balasubramanian, Pillai, Balasingam, "Experimental Data for Electroche
           Current Amplitude and Rest Time", Mendeley Data, doi:10.17632/dcbrc4zmc5.2
           (Data in Brief 65 (2026) 112573).
 
-Pipeline
-  1. Load + repair variability set (4 cells x 3 rest x 4 SOC x 5 amplitudes = 240 spectra)
-     and pilot amplitude sweep (1 cell, 18 amplitudes).
-  2. Linear Kramers-Kronig (lin-KK) validity test on every spectrum.
-  3. Equivalent-circuit fit: L - R0 - (R1||CPE1) - (R2||CPE2) - W.
-  4. Feature sets: RAW (Re/Im at 61 freqs), ECM (fitted params), PHYS (scalar descriptors).
-     OCV / amplitude / rest / cell are NEVER model inputs (OCV-only is a reference row).
-  5. Classification (4 SOC classes) + regression (SOC %) under 6 split protocols.
-  6. Frequency-range truncation vs measurement time.
-  7. Per-frequency relevance (SOC vs nuisance eta^2) + fold-safe top-k frequency selection.
-  8. Amplitude-transfer matrix and KK-validity filtering robustness.
 
-Usage
-  python eis_soc_ml.py --data EISdata --out results
-Requirements
-  numpy, pandas, scipy, scikit-learn, matplotlib  (no other dependencies)
 """
 
 import argparse
